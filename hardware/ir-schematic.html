@@ -1,0 +1,153 @@
+
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ESP32-S3 infrared remote</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f8fafc;
+    --fg: #172033;
+    --muted: #5b6475;
+    --line: #64748b;
+    --neutral: #e2e8f0;
+    --input: #bfdbfe;
+    --process: #c7d2fe;
+    --storage: #99f6e4;
+    --external: #fde68a;
+    --risk: #fecaca;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --fg: #e5e7eb;
+      --muted: #a3adbd;
+      --line: #94a3b8;
+      --neutral: #334155;
+      --input: #1d4ed8;
+      --process: #4338ca;
+      --storage: #0f766e;
+      --external: #92400e;
+      --risk: #991b1b;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font:
+      14px/1.4 ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+  }
+  main {
+    max-width: 980px;
+    margin: 32px auto;
+    padding: 0 20px;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .title {
+    font-size: 20px;
+    font-weight: 650;
+    fill: var(--fg);
+  }
+  .label {
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--fg);
+  }
+  .small {
+    font-size: 12px;
+    fill: var(--muted);
+  }
+  .node {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .neutral {
+    fill: var(--neutral);
+  }
+  .input {
+    fill: var(--input);
+  }
+  .process {
+    fill: var(--process);
+  }
+  .storage {
+    fill: var(--storage);
+  }
+  .external {
+    fill: var(--external);
+  }
+  .risk {
+    fill: var(--risk);
+  }
+  .edge {
+    stroke: var(--line);
+    stroke-width: 1.5;
+    fill: none;
+  }
+  .zone {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1;
+    stroke-dasharray: 6 5;
+    opacity: 0.8;
+  }
+@page{size:1100px 720px;margin:0} main{max-width:1100px;padding:0;margin:0 auto} body{background:white}</style>
+<main>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" role="img" aria-labelledby="heading">
+<title id="heading">ESP32-S3 infrared remote circuit</title>
+<style>
+text{font-family:Arial,sans-serif;font-size:19px;fill:#172b40}
+.b{font-weight:bold}.mid{text-anchor:middle}.end{text-anchor:end}
+.note{font-size:17px;fill:#445b70}.cap{font-size:15px;font-weight:bold;letter-spacing:2px;fill:#496174}
+.w{fill:none;stroke:#20364a;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.power{stroke:#c23e26}.sig{stroke:#007b76}.red{fill:#b53220}.teal{fill:#00736f}
+@page{size:1100px 720px;margin:0} main{max-width:1100px;padding:0;margin:0 auto} body{background:white}</style>
+<rect width="1100" height="720" fill="white"/>
+<text x="42" y="46" class="cap">UNIVERSAL REMOTE   /   ESPHOME</text>
+<text x="40" y="91" class="b" style="font-size:36px">ESP32-S3 infrared remote</text>
+<text x="1058" y="88" class="end note">3.3 V prototype   /   Rev 1</text>
+<path d="M40 116H1060" stroke="#cfd9e2" stroke-width="2"/>
+<g class="mid cap"><text x="165" y="157" class="cap">RECEIVER</text><text x="487" y="157" class="cap">CONTROLLER</text><text x="851" y="157" class="cap">TRANSMITTER</text></g>
+<g class="w">
+<path class="power" d="M165 277V198H876V227M487 198V277"/>
+<path class="sig" d="M273 388H373M601 428H663M753 428H828"/>
+<path d="M165 481V540H876V480M487 481V540M487 540V559M465 559H509M473 567H501M481 575H493"/>
+<path d="M876 227l-10 6 20 12 -20 12 20 12 -20 12 10 6V310M856 310H896L876 345Z M855 346H897M876 346V376L828 407M828 449L876 480M828 394V462"/>
+<path d="M663 428l7 -10 15 20 15 -20 15 20 15 -20 15 20 8 -10"/>
+<path d="M905 319l23 -23M914 337l23 -23" class="sig"/>
+</g>
+<path d="M870 476l-19 -3 9 -13Z" fill="#20364a"/>
+<path d="M928 296l-13 4 9 9Z M937 314l-13 4 9 9Z" fill="#007b76"/>
+<circle cx="487" cy="198" r="5" fill="#c23e26"/><circle cx="487" cy="540" r="5" fill="#20364a"/>
+<rect x="57" y="277" width="216" height="204" rx="8" fill="#eaf7f4" stroke="#007b76" stroke-width="2.5"/>
+<rect x="373" y="277" width="228" height="204" rx="8" fill="#eef3fa" stroke="#20364a" stroke-width="2.5"/>
+<g class="mid b">
+<text x="487" y="187" class="red">+3.3 V</text>
+<text x="165" y="310" class="red">3 · VS</text><text x="165" y="353">U2 · TSOP38238</text>
+<text x="165" y="455">2 · GND</text>
+<text x="487" y="310" class="red">3V3</text><text x="487" y="353">U1 · ESP32-S3</text>
+<text x="487" y="455">GND</text>
+<text x="708" y="405">R1 · 680 Ω</text><text x="487" y="599">GND</text></g>
+<text x="249" y="395" class="end teal b">1 · OUT</text>
+<text x="397" y="395" class="teal b">GPIO5</text><text x="577" y="435" class="end teal b">GPIO4</text>
+<text x="322" y="375" class="teal mid note">RX</text><text x="631" y="416" class="teal mid note">TX</text>
+<text x="905" y="265" class="b">R2 · 68 Ω</text>
+<text x="840" y="316" class="end note">Anode (+)</text><text x="840" y="353" class="end note">Cathode (−)</text>
+<text x="949" y="325" class="b">D1</text><text x="949" y="350">TSAL6400</text>
+<text x="805" y="416" class="b">B</text><text x="890" y="388" class="b">C</text><text x="890" y="485" class="b">E</text>
+<text x="922" y="427" class="b">Q1 · NPN</text><text x="922" y="452">PN2222A</text>
+<rect x="40" y="619" width="1020" height="85" rx="8" fill="#f0f5f8"/>
+<text x="66" y="652" class="note"><tspan class="b">U2</tspan>   Lens facing you, leads down: left = OUT, center = GND, right = 3.3 V.</text>
+<text x="66" y="682" class="note"><tspan class="b">Q1</tspan>   B = base, C = collector, E = emitter. Check lead order for your exact transistor before wiring.</text>
+</svg>
+</main>

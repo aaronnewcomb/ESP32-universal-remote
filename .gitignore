@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ESPHome local files and build products
+.esphome/
+secrets.yaml
+secrets.yml
+*.local.yaml
+*.bin
+*.zip
+node_modules/

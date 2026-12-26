@@ -1,0 +1,125 @@
+substitutions:
+  ir_receive_pin: GPIO5
+  ir_transmit_pin: GPIO4
+
+esphome:
+  name: room-remote
+  friendly_name: Room Remote
+  includes:
+    - ir_learn.h
+
+esp32:
+  variant: esp32s3
+  framework:
+    type: esp-idf
+
+logger:
+
+ota:
+  - platform: esphome
+    password: !secret remote_ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+web_server:
+  port: 80
+  version: 3
+  local: false
+  js_url: ""
+  css_url: ""
+  js_include: "./remote.js"
+  css_include: "./remote.css"
+  auth:
+    username: admin
+    password: !secret remote_web_password
+
+
+remote_receiver:
+  on_raw:
+    then:
+      - lambda: |-
+          if (irlearn::receive(x)) id(ir_result).publish_state(irlearn::state());
+  pin:
+    number: ${ir_receive_pin}
+    inverted: true
+    mode:
+      input: true
+      pullup: true
+  filter_symbols: 4
+
+remote_transmitter:
+  - id: remote_transmitter_1
+    pin: ${ir_transmit_pin}
+    carrier_duty_percent: 50%
+    non_blocking: true
+
+button:
+  - platform: template
+    name: "Pioneer Power"
+    on_press:
+      - remote_transmitter.transmit_pioneer:
+          rc_code_1: 0xA51C
+          repeat:
+            times: 2
+  - platform: template
+    name: "Pioneer Volume Up"
+    on_press:
+      - remote_transmitter.transmit_pioneer:
+          rc_code_1: 0xA50A
+  - platform: template
+    name: "Pioneer Volume Down"
+    on_press:
+      - remote_transmitter.transmit_pioneer:
+          rc_code_1: 0xA50B
+  - platform: template
+    name: "Pioneer Mute"
+    on_press:
+      - remote_transmitter.transmit_pioneer:
+          rc_code_1: 0xA512
+# Untested Pioneer Mode 1 candidates.
+  - platform: template
+    name: "Pioneer TV audio (DVR)"
+    on_press:
+      - remote_transmitter.transmit_pioneer:
+          rc_code_1: 0xA589
+  - platform: template
+    name: "Pioneer VHS (TV-SAT)"
+    on_press:
+      - remote_transmitter.transmit_pioneer:
+          rc_code_1: 0xA50C
+  - platform: template
+    name: "Pioneer Blu-ray (BD)"
+    on_press:
+      - remote_transmitter.transmit_pioneer:
+          rc_code_1: 0xA55C
+          rc_code_2: 0xA5C0
+  - platform: template
+    name: "Pioneer Wii (DVD)"
+    on_press:
+      - remote_transmitter.transmit_pioneer:
+          rc_code_1: 0xA585
+  - platform: template
+    name: "Pioneer PC (HDMI 1)"
+    on_press:
+      - remote_transmitter.transmit_pioneer:
+          rc_code_1: 0xA55E
+          rc_code_2: 0xA5CA
+
+text_sensor:
+  - platform: template
+    id: ir_result
+    name: "IR Result"
+    update_interval: never
+
+text:
+  - platform: template
+    name: "IR Request"
+    mode: text
+    optimistic: true
+    max_length: 64
+    set_action:
+      - lambda: |-
+          irlearn::request(x, id(remote_transmitter_1));
+          id(ir_result).publish_state(irlearn::state());
